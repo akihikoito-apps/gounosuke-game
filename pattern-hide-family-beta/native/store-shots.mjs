@@ -48,7 +48,11 @@ const save = {
     },
   },
 };
-const devices = [
+// PLAY=1 のときは Google Play 用（Android のスマホ・タブレット）だけ撮る
+const devices = process.env.PLAY ? [
+  { name: 'play', viewport: { width: 412, height: 840 }, scale: 3, mobile: true },
+  { name: 'playtab', viewport: { width: 800, height: 1280 }, scale: 2, mobile: false },
+] : [
   { name: 'iphone63', viewport: { width: 402, height: 874 }, scale: 3, mobile: true },
   { name: 'ipad13', viewport: { width: 1032, height: 1376 }, scale: 2, mobile: false },
 ];
