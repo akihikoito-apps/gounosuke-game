@@ -263,7 +263,7 @@ export class ParentArea {
         }).join('');
     // 値段が1つも取れない＝ストアから商品の情報が来ていない（通信なし・商品の準備中など）
     const noInfo = PRODUCTS.every((p) => !pu.price(p.id) && !p.packs.every((k) => owned.includes(k)));
-    const why = noInfo ? `<p class="note">${storeWords().store} から 商品の 情報を 受け取れませんでした。インターネットに つながっているか 確かめて、少し あとで もう一度 この画面を 開いてください。</p>` : '';
+    const why = noInfo ? `<p class="note">${storeWords().store} から 商品の 情報を 受け取れませんでした。インターネットに つながっているか 確かめて、少し あとで もう一度 この画面を 開いてください。${pu.lastPriceIssue() ? `<br><small>（くわしい理由：${escapeHtml(pu.lastPriceIssue())}）</small>` : ''}</p>` : '';
     return `<section class="shop">
         <h3>追加パック（買い切り）</h3>
         <p>一度買うと、ずっと遊べます。同じ ${storeWords().account} の 端末では「購入を 復元」で 使えます。背景パックの友だちと へやは、その背景で はじめて友だちを見つけると ふえます。「つづきの コース」の しんしつは コース6、おうは コース10の クリアで ふえます。シールと ごほうびの家具・おもちゃは、遊びを すすめると 手に入ります。</p>
