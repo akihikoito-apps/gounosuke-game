@@ -9,6 +9,8 @@ import { type PurchaseStore, PRODUCTS } from '../purchase/store';
 import { renderBoughtGuide, renderPackPreview } from './packPreview';
 import { PRIVACY_POLICY_HTML } from './privacy';
 
+const escapeHtml = (t: string): string => t.replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
+
 const KANJI = ['〇', '一', '二', '三', '四', '五', '六', '七', '八', '九'];
 const HOLD_MS = 2200;
 

@@ -105,6 +105,8 @@ export class PurchaseStore {
   /** 持っているパック（StoreKit の答え）。まだ聞いていない／聞けなかったときは null */
   private ownedPacks: PackId[] | null = null;
   private prices = new Map<string, string>();
+  /** 値段が取れなかった理由（ストアの答えのコード）。保護者の画面に小さく出して、原因を確かめられるようにする */
+  private priceIssue = '';
 
   constructor(private onChange: () => void) {}
 
@@ -123,6 +125,10 @@ export class PurchaseStore {
 
   price(productId: string): string | undefined {
     return this.prices.get(productId);
+  }
+
+  lastPriceIssue(): string {
+    return this.priceIssue;
   }
 
   /** 起動時・復元後・購入後に呼ぶ。失敗しても前の答えは消さない */
@@ -151,8 +157,11 @@ export class PurchaseStore {
     try {
       const { products } = await p.getProducts({ productIdentifiers: PRODUCTS.map((x) => x.id), productType: 'inapp' });
       for (const x of products) this.prices.set(x.identifier, x.priceString);
-    } catch {
+      this.priceIssue = products.length ? '' : 'EMPTY';
+    } catch (e) {
       /* 価格が取れないときは、購入ボタンを押せないようにする */
+      const err = e as { code?: string; message?: string };
+      this.priceIssue = [err?.code, String(err?.message ?? e)].filter(Boolean).join(' ').slice(0, 160);
     }
   }
 
